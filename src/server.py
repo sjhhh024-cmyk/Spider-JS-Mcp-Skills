@@ -24,14 +24,14 @@ from mcp.types import (
 )
 
 # 导入分析器模块
-from analyzers.js_analyzer import JSAnalyzer
-from analyzers.crypto_detector import CryptoDetector
-from analyzers.report_generator import ReportGenerator
-from analyzers.browser_executor import BrowserExecutor
-from analyzers.protection_detector import ProtectionDetector
-from analyzers.smart_analyzer import SmartAnalyzer
-from utils.http_client import HTTPClient
-from utils.deobfuscator import JSDeobfuscator
+from js_reverse_analyzer.analyzers.js_analyzer import JSAnalyzer
+from js_reverse_analyzer.analyzers.crypto_detector import CryptoDetector
+from js_reverse_analyzer.analyzers.report_generator import ReportGenerator
+from js_reverse_analyzer.analyzers.browser_executor import BrowserExecutor
+from js_reverse_analyzer.analyzers.protection_detector import ProtectionDetector
+from js_reverse_analyzer.analyzers.smart_analyzer import SmartAnalyzer
+from js_reverse_analyzer.utils.http_client import HTTPClient
+from js_reverse_analyzer.utils.deobfuscator import JSDeobfuscator
 
 # 配置日志
 logging.basicConfig(
