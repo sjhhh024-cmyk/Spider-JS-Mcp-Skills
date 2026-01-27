@@ -829,11 +829,18 @@ class JSReverseAnalyzerServer:
             )
 
 
+
 async def main():
     """主函数"""
     server = JSReverseAnalyzerServer()
     await server.run()
 
 
-if __name__ == "__main__":
+def run_server():
+    """同步包装函数，用于包入口点"""
+    import asyncio
     asyncio.run(main())
+
+
+if __name__ == "__main__":
+    run_server()

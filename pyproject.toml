@@ -49,7 +49,7 @@ Repository = "https://github.com/yourusername/js-reverse-analyzer-mcp"
 Issues = "https://github.com/yourusername/js-reverse-analyzer-mcp/issues"
 
 [project.scripts]
-js-reverse-analyzer = "js_reverse_analyzer.server:main"
+js-reverse-analyzer = "js_reverse_analyzer.server:run_server"
 
 [tool.setuptools]
 packages = ["js_reverse_analyzer", "js_reverse_analyzer.analyzers", "js_reverse_analyzer.utils"]
