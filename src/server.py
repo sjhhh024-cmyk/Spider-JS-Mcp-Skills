@@ -209,134 +209,135 @@ class JSReverseAnalyzerServer:
                         "required": ["request_data"]
                     }
                 ),
-                Tool(\r
-                    name="beautify_js",\r
-                    description="美化混淆的 JS 代码",\r
-                    inputSchema={\r
-                        "type": "object",\r
-                        "properties": {\r
-                            "js_code": {\r
-                                "type": "string",\r
-                                "description": "混淆的 JS 代码"\r
-                            }\r
-                        },\r
-                        "required": ["js_code"]\r
-                    }\r
-                ),\r
-                # ========== 新增动态执行工具 ==========\r
-                Tool(\r
-                    name="analyze_with_browser",\r
-                    description="在真实浏览器环境中访问网站并动态分析 JS 加密算法",\r
-                    inputSchema={\r
-                        "type": "object",\r
-                        "properties": {\r
-                            "url": {\r
-                                "type": "string",\r
-                                "description": "目标网站 URL"\r
-                            },\r
-                            "wait_time": {\r
-                                "type": "integer",\r
-                                "description": "等待时间（毫秒）",\r
-                                "default": 5000\r
-                            },\r
-                            "intercept_patterns": {\r
-                                "type": "array",\r
-                                "items": {"type": "string"},\r
-                                "description": "要拦截的请求 URL 模式（如 ['api', '/api/', 'ajax']）",\r
-                                "default": ["api"]\r
-                            }\r
-                        },\r
-                        "required": ["url"]\r
-                    }\r
-                ),\r
-                Tool(\r
-                    name="bypass_challenge",\r
-                    description="自动识别并绕过验证挑战（五秒盾、Cloudflare 等）",\r
-                    inputSchema={\r
-                        "type": "object",\r
-                        "properties": {\r
-                            "url": {\r
-                                "type": "string",\r
-                                "description": "目标网站 URL"\r
-                            },\r
-                            "challenge_type": {\r
-                                "type": "string",\r
-                                "description": "验证类型",\r
-                                "enum": ["auto", "5s-shield", "cloudflare", "recaptcha"],\r
-                                "default": "auto"\r
-                            },\r
-                            "max_wait": {\r
-                                "type": "integer",\r
-                                "description": "最大等待时间（毫秒）",\r
-                                "default": 10000\r
-                            }\r
-                        },\r
-                        "required": ["url"]\r
-                    }\r
-                ),\r
-                Tool(\r
-                    name="execute_js_safely",\r
-                    description="在隔离环境中安全执行 JavaScript 代码",\r
-                    inputSchema={\r
-                        "type": "object",\r
-                        "properties": {\r
-                            "js_code": {\r
-                                "type": "string",\r
-                                "description": "要执行的 JS 代码"\r
-                            },\r
-                            "context": {\r
-                                "type": "string",\r
-                                "description": "执行上下文",\r
-                                "enum": ["node", "browser"],\r
-                                "default": "node"\r
-                            },\r
-                            "timeout": {\r
-                                "type": "integer",\r
-                                "description": "超时时间（毫秒）",\r
-                                "default": 5000\r
-                            }\r
-                        },\r
-                        "required": ["js_code"]\r
-                    }\r
-                ),\r
-                Tool(\r
-                    name="detect_protection",\r
-                    description="自动检测网站使用的反爬虫保护措施并推荐分析策略",\r
-                    inputSchema={\r
-                        "type": "object",\r
-                        "properties": {\r
-                            "url": {\r
-                                "type": "string",\r
-                                "description": "目标网站 URL"\r
-                            }\r
-                        },\r
-                        "required": ["url"]\r
-                    }\r
-                ),\r
-                Tool(\r
-                    name="deobfuscate_code",\r
-                    description="反混淆 JavaScript 代码，提高可读性",\r
-                    inputSchema={\r
-                        "type": "object",\r
-                        "properties": {\r
-                            "js_code": {\r
-                                "type": "string",\r
-                                "description": "混淆的 JS 代码"\r
-                            },\r
-                            "methods": {\r
-                                "type": "array",\r
-                                "items": {\r
-                                    "type": "string",\r
-                                    "enum": ["all", "hex", "unicode", "array", "vars", "dead", "beautify"]\r
-                                },\r
-                                "description": "反混淆方法列表",\r
-                                "default": ["all"]\r
-                            }\r
-                        },\r
-                        "required": ["js_code"]\r
-                    }\r
-                )\r
-            ]\r
+                Tool(
+                    name="beautify_js",
+                    description="美化混淆的 JS 代码",
+                    inputSchema={
+                        "type": "object",
+                        "properties": {
+                            "js_code": {
+                                "type": "string",
+                                "description": "混淆的 JS 代码"
+                            }
+                        },
+                        "required": ["js_code"]
+                    }
+                ),
+                # ========== 新增动态执行工具 ==========
+                Tool(
+                    name="analyze_with_browser",
+                    description="在真实浏览器环境中访问网站并动态分析 JS 加密算法",
+                    inputSchema={
+                        "type": "object",
+                        "properties": {
+                            "url": {
+                                "type": "string",
+                                "description": "目标网站 URL"
+                            },
+                            "wait_time": {
+                                "type": "integer",
+                                "description": "等待时间（毫秒）",
+                                "default": 5000
+                            },
+                            "intercept_patterns": {
+                                "type": "array",
+                                "items": {"type": "string"},
+                                "description": "要拦截的请求 URL 模式（如 ['api', '/api/', 'ajax']）",
+                                "default": ["api"]
+                            }
+                        },
+                        "required": ["url"]
+                    }
+                ),
+                Tool(
+                    name="bypass_challenge",
+                    description="自动识别并绕过验证挑战（五秒盾、Cloudflare 等）",
+                    inputSchema={
+                        "type": "object",
+                        "properties": {
+                            "url": {
+                                "type": "string",
+                                "description": "目标网站 URL"
+                            },
+                            "challenge_type": {
+                                "type": "string",
+                                "description": "验证类型",
+                                "enum": ["auto", "5s-shield", "cloudflare", "recaptcha"],
+                                "default": "auto"
+                            },
+                            "max_wait": {
+                                "type": "integer",
+                                "description": "最大等待时间（毫秒）",
+                                "default": 10000
+                            }
+                        },
+                        "required": ["url"]
+                    }
+                ),
+                Tool(
+                    name="execute_js_safely",
+                    description="在隔离环境中安全执行 JavaScript 代码",
+                    inputSchema={
+                        "type": "object",
+                        "properties": {
+                            "js_code": {
+                                "type": "string",
+                                "description": "要执行的 JS 代码"
+                            },
+                            "context": {
+                                "type": "string",
+                                "description": "执行上下文",
+                                "enum": ["node", "browser"],
+                                "default": "node"
+                            },
+                            "timeout": {
+                                "type": "integer",
+                                "description": "超时时间（毫秒）",
+                                "default": 5000
+                            }
+                        },
+                        "required": ["js_code"]
+                    }
+                ),
+                Tool(
+                    name="detect_protection",
+                    description="自动检测网站使用的反爬虫保护措施并推荐分析策略",
+                    inputSchema={
+                        "type": "object",
+                        "properties": {
+                            "url": {
+                                "type": "string",
+                                "description": "目标网站 URL"
+                            }
+                        },
+                        "required": ["url"]
+                    }
+                ),
+                Tool(
+                    name="deobfuscate_code",
+                    description="反混淆 JavaScript 代码，提高可读性",
+                    inputSchema={
+                        "type": "object",
+                        "properties": {
+                            "js_code": {
+                                "type": "string",
+                                "description": "混淆的 JS 代码"
+                            },
+                            "methods": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "enum": ["all", "hex", "unicode", "array", "vars", "dead", "beautify"]
+                                },
+                                "description": "反混淆方法列表",
+                                "default": ["all"]
+                            }
+                        },
+                        "required": ["js_code"]
+                    }
+                )
+            ]
+\r
         
         @self.server.call_tool()
         async def call_tool(name: str, arguments: Any) -> List[TextContent]:
