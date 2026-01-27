@@ -337,7 +337,6 @@ class JSReverseAnalyzerServer:
                     }
                 )
             ]
-\r
         
         @self.server.call_tool()
         async def call_tool(name: str, arguments: Any) -> List[TextContent]:
