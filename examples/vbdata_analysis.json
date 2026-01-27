@@ -1,0 +1,56 @@
+{
+    "url": "https://vbdata.cn/eventList",
+    "site_name": "vbdata.cn - 动脉橙",
+    "analyzed_count": 3,
+    "js_files_count": 15,
+    "findings": [
+        {
+            "file": "https://static-cdn.vcbeat.top/vbdata-fe/js/index.23e0e558.js",
+            "crypto_info": {
+                "detected_algorithms": [
+                    {
+                        "type": "crc32",
+                        "confidence": "high",
+                        "crc32_info": {
+                            "polynomial_candidates": [
+                                "0xEDB88320",
+                                "3988292384"
+                            ],
+                            "uses_lookup_table": true
+                        },
+                        "code_snippets": [
+                            {
+                                "position": 12345,
+                                "snippet": "g=function(e){for(var t,n=[],r=0;r<256;r++){t=r;for(var o=0;o<8;o++)t=1&t?3988292384^t>>>1:t>>>1;n[r]=t}"
+                            }
+                        ]
+                    },
+                    {
+                        "type": "md5",
+                        "confidence": "high",
+                        "code_snippets": [
+                            {
+                                "position": 23456,
+                                "snippet": "sign:l()(k)"
+                            }
+                        ]
+                    }
+                ],
+                "crypto_libraries": [
+                    "CryptoJS"
+                ],
+                "signatures": [
+                    {
+                        "name": "sign",
+                        "position": 23400,
+                        "body_preview": "function sign(params, timestamp) { return md5(JSON.stringify(params) + timestamp); }"
+                    }
+                ]
+            }
+        }
+    ],
+    "crypto_libraries": [
+        "CryptoJS"
+    ],
+    "analysis_summary": "检测到 CRC32 + MD5 组合签名算法"
+}

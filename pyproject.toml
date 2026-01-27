@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "js-reverse-analyzer-mcp"
+version = "1.0.0"
+description = "MCP Server for JavaScript reverse engineering with static and dynamic analysis capabilities"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = ["mcp", "javascript", "reverse-engineering", "playwright", "deobfuscation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "mcp>=0.1.0",
+    "requests>=2.31.0",
+    "aiohttp>=3.9.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "pycryptodome>=3.19.0",
+    "playwright>=1.40.0",
+    "jsbeautifier>=1.14.9",
+    "js2py>=0.74",
+    "nodeenv>=1.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/js-reverse-analyzer-mcp"
+Repository = "https://github.com/yourusername/js-reverse-analyzer-mcp"
+Issues = "https://github.com/yourusername/js-reverse-analyzer-mcp/issues"
+
+[project.scripts]
+js-reverse-analyzer = "js_reverse_analyzer.server:main"
+
+[tool.setuptools]
+packages = ["js_reverse_analyzer", "js_reverse_analyzer.analyzers", "js_reverse_analyzer.utils"]
+
+[tool.setuptools.package-dir]
+js_reverse_analyzer = "src"
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,45 @@
+{
+  "name": "js-reverse-analyzer-mcp",
+  "version": "1.0.0",
+  "description": "增强版 JS 逆向分析 MCP Server - 提供强大的网站加密算法分析能力",
+  "main": "src/server.py",
+  "scripts": {
+    "start": "python src/server.py",
+    "test": "pytest tests/"
+  },
+  "keywords": [
+    "mcp",
+    "javascript",
+    "reverse-engineering",
+    "web-scraping",
+    "crypto-analysis",
+    "signature",
+    "encryption"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "mcp": ">=0.1.0",
+    "requests": ">=2.31.0",
+    "beautifulsoup4": ">=4.12.0",
+    "lxml": ">=4.9.0",
+    "pycryptodome": ">=3.19.0"
+  },
+  "devDependencies": {
+    "pytest": ">=7.4.0",
+    "black": ">=23.0.0",
+    "flake8": ">=6.0.0"
+  },
+  "mcp": {
+    "server": {
+      "command": "python",
+      "args": ["src/server.py"],
+      "env": {}
+    },
+    "capabilities": {
+      "tools": true,
+      "resources": true,
+      "prompts": true
+    }
+  }
+}
