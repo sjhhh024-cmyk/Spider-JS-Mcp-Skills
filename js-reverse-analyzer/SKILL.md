@@ -317,10 +317,92 @@ def crc32(data):
 
 ## 输出文件
 
-分析完成后，生成以下文件：
+### 文件组织规则
+
+**重要**：分析每个网站时，必须创建独立的文件夹来存放所有相关文件。
+
+#### 文件夹命名规则
+
+根据目标网站创建专属文件夹，命名格式：
+
+- **中文网站**：使用网站名称拼音或简称，例如：`vbdata_analysis`、`vcbeat_analysis`
+- **英文网站**：使用域名主体部分，例如：`example_analysis`、`api_demo_analysis`
+- **特殊情况**：如果是子站点或特定 API，可以更具体，例如：`vbdata_financing_api`
+
+#### 文件清单
+
+在创建的文件夹中生成以下文件：
+
+```
+<网站名>_analysis/
+├── task.md                          # 任务清单（跟踪进度）
+├── js_reverse_analysis.md           # 完整的逆向分析报告
+├── signature_implementation.py      # Python 签名实现代码（可选）
+├── test_example.py                  # 测试示例代码（可选）
+├── js_files/                        # 存放下载的 JS 文件
+│   ├── main.js
+│   ├── crypto.js
+│   └── utils.js
+└── html_files/                      # 存放下载的 HTML 文件
+    └── index.html
+```
+
+**重要说明**：
+- **js_files/** 目录：保存分析过程中下载的所有 JS 文件
+- **html_files/** 目录：保存分析的页面 HTML 源代码
+- 这样可以方便后续查看和验证，所有相关资源都在一个文件夹中
+
+#### 生成步骤
+
+1. **第一步**：确定网站名称，创建专属文件夹
+   ```
+   例如：分析 vbdata.cn → 创建 vbdata_analysis/ 文件夹
+   ```
+
+2. **第二步**：在该文件夹中创建子目录结构
+   ```
+   vbdata_analysis/
+   ├── js_files/
+   └── html_files/
+   ```
+
+3. **第三步**：下载并保存 JS 和 HTML 文件到对应目录
+   - HTML 文件保存到 `html_files/`
+   - JS 文件保存到 `js_files/`
+   - 使用有意义的文件名（如 `main.js`、`crypto.js`）
+
+4. **第四步**：在该文件夹中生成 `task.md`
+   
+5. **第五步**：在该文件夹中生成 `js_reverse_analysis.md` 逆向分析报告
+   - 报告中可以引用下载的文件路径
+
+6. **第六步**（可选）：如果适合独立文件，可以将 Python 代码单独保存为 `.py` 文件
+
+#### 示例
+
+分析 `https://vcbeat.top` 时：
+
+```
+vcbeat_analysis/
+├── task.md                          # 任务追踪
+├── js_reverse_analysis.md           # 逆向分析报告
+├── vcbeat_signature.py              # Python 签名实现
+├── js_files/                        # 下载的 JS 文件
+│   ├── app.min.js                   # 主应用文件
+│   ├── vendor.js                    # 第三方库
+│   ├── crypto-utils.js              # 加密工具
+│   └── api-client.js                # API 客户端
+└── html_files/                      # 下载的 HTML 文件
+    ├── index.html                   # 首页
+    └── list.html                    # 列表页
+```
+
+### 文件内容要求
 
 1. **task.md** - 任务清单（跟踪进度）
-2. **[网站名]_js_reverse_analysis.md** - 完整的逆向分析报告
+2. **js_reverse_analysis.md** - 完整的逆向分析报告
+3. **[可选] signature_implementation.py** - 独立的 Python 实现代码
+4. **[可选] test_example.py** - 可运行的测试示例
 
 ## 注意事项
 
